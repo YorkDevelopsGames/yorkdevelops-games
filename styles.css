@@ -1,0 +1,154 @@
+/* York Develops Games — studio shell styles.
+   Plain hand-written CSS. YorkDevelops standard tokens. */
+:root {
+  --bg: #0D1117;
+  --card: #1C2128;
+  --border: #30363D;
+  --text: #E6EDF3;
+  --muted: #9AA4B2;
+  --teal: #00D4AA;
+  --teal-dark: #008F72;
+  --teal-text: #0D1117;
+  --amber: #F59E0B;
+  --font-head: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrap { width: min(1020px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Subtle square-pixel dot grid on the page backdrop */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(#1c2632 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  pointer-events: none;
+  z-index: 0;
+}
+body > * { position: relative; z-index: 1; }
+
+/* ─── Header / nav ─── */
+.site-header { border-bottom: 1px solid var(--border); background: rgba(13, 17, 23, 0.92); }
+.site-header .wrap { display: flex; align-items: center; gap: 1rem; padding-block: 0.9rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--text); margin-right: auto; }
+.brand svg { width: 30px; height: 30px; image-rendering: pixelated; }
+.brand-name { font-family: var(--font-head); font-weight: 700; letter-spacing: 0.04em; font-size: 0.95rem; }
+.brand-name span { color: var(--teal); }
+.site-nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.site-nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 0.4rem 0.7rem; border-radius: 6px; }
+.site-nav a:hover { color: var(--text); background: var(--card); }
+.site-nav a[aria-current="page"] { color: var(--teal); }
+
+/* ─── Hero ─── */
+.hero { text-align: center; padding: 4.5rem 0 3rem; }
+.hero-emblem { width: 72px; height: 72px; image-rendering: pixelated; margin-bottom: 1.25rem; }
+.wordmark { font-family: var(--font-head); font-weight: 700; line-height: 1.05; }
+.wordmark-top { display: block; font-size: clamp(2rem, 6vw, 3.25rem); letter-spacing: 0.02em; color: var(--text); }
+.wordmark-sub { display: block; font-size: clamp(1.1rem, 3.4vw, 1.75rem); letter-spacing: 0.62em; text-indent: 0.62em; color: var(--teal); margin-top: 0.35rem; }
+.hero-intro { color: var(--muted); max-width: 46ch; margin: 1.25rem auto 1.75rem; font-size: 1.05rem; }
+
+.btn { display: inline-block; font-family: var(--font-head); font-weight: 700; text-decoration: none; border-radius: 8px; padding: 0.8rem 1.6rem; font-size: 1rem; border: 1px solid transparent; }
+.btn-primary { background: var(--teal); color: var(--teal-text); }
+.btn-primary:hover { background: #2fe8c0; }
+.btn-ghost { border-color: var(--border); color: var(--text); }
+.btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+
+/* ─── Sections ─── */
+section.block { padding: 2.5rem 0; }
+.section-title { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 0.4rem; }
+.section-sub { color: var(--muted); margin-bottom: 1.5rem; max-width: 62ch; }
+
+/* ─── Game tiles (pixel-notched corners ONLY here) ─── */
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; }
+.game-tile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  /* pixel-notched corners */
+  clip-path: polygon(0 12px, 12px 12px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0 calc(100% - 12px));
+}
+.game-tile h3 { font-family: var(--font-head); font-size: 1.25rem; margin: 0.8rem 0 0.4rem; }
+.game-tile p { color: var(--muted); font-size: 0.95rem; }
+.chip { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 99px; background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
+
+/* ─── Cards ─── */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.card h3 { font-family: var(--font-head); font-size: 1.15rem; margin-bottom: 0.4rem; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { color: var(--teal); }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card time { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.mini-tile { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; text-decoration: none; display: block; }
+.mini-tile:hover { border-color: var(--teal); }
+.mini-tile h3 { font-family: var(--font-head); font-size: 1rem; color: var(--text); margin-bottom: 0.25rem; }
+.mini-tile p { color: var(--muted); font-size: 0.88rem; }
+a.card-link { color: var(--teal); }
+
+/* ─── Strips ─── */
+.strip { background: var(--card); border-block: 1px solid var(--border); padding: 1.75rem 0; margin: 1rem 0; }
+.strip p { max-width: 70ch; }
+.strip .wrap { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; justify-content: space-between; }
+
+/* ─── Prose pages ─── */
+.prose { max-width: 68ch; padding: 3rem 0 4rem; }
+.prose h1 { font-family: var(--font-head); font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 1rem; }
+.prose h2 { font-family: var(--font-head); font-size: 1.3rem; margin: 2rem 0 0.75rem; }
+.prose p { color: var(--muted); margin-bottom: 1rem; }
+.prose p strong, .prose li strong { color: var(--text); }
+.prose a { color: var(--teal); }
+.prose ul { color: var(--muted); margin: 0 0 1rem 1.25rem; }
+.prose li { margin-bottom: 0.4rem; }
+
+/* ─── AI table ─── */
+.ai-table-wrap { overflow-x: auto; margin: 1.5rem 0 2rem; border: 1px solid var(--border); border-radius: var(--radius); }
+table.ai-table { width: 100%; min-width: 640px; border-collapse: collapse; background: var(--card); font-size: 0.92rem; }
+.ai-table th, .ai-table td { text-align: left; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ai-table thead th { font-family: var(--font-head); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); background: #222b35; }
+.ai-table tbody tr:last-child th, .ai-table tbody tr:last-child td { border-bottom: none; }
+.ai-table tbody th { color: var(--teal); font-weight: 700; white-space: nowrap; }
+.ai-table td { color: var(--muted); }
+.updated { font-size: 0.85rem; color: var(--muted); }
+
+/* ─── Fact sheet ─── */
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.25rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin: 1.5rem 0 2rem; max-width: 560px; }
+.facts dt { font-weight: 700; color: var(--text); font-size: 0.9rem; }
+.facts dd { color: var(--muted); font-size: 0.9rem; }
+
+/* ─── Footer ─── */
+.site-footer { border-top: 1px solid var(--border); margin-top: auto; }
+.site-footer .wrap { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: 1.5rem; }
+.site-footer p { color: var(--muted); font-size: 0.85rem; }
+.site-footer a { color: var(--teal); }
+
+/* ─── 404 ─── */
+.notfound { text-align: center; padding: 5rem 0; }
+.notfound .pixel { font-family: monospace; font-size: 3rem; color: var(--teal); letter-spacing: 0.1em; }
+.notfound h1 { font-family: var(--font-head); margin: 1rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 560px) {
+  .hero { padding: 3rem 0 2rem; }
+  section.block { padding: 1.75rem 0; }
+}
