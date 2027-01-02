@@ -6,6 +6,13 @@
     <description>Building small games in the open.</description>
     <language>en-us</language>
     <item>
+      <title>Bare Hook Dev Log — Jan 1: Day One, and the Fish Swam Backwards</title>
+      <link>https://yorkdevelopsgames.com/devlog/bare-hook-jan1.html</link>
+      <guid>https://yorkdevelopsgames.com/devlog/bare-hook-jan1.html</guid>
+      <pubDate>Thu, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Day one of the jam build: the core loop, 60 species, and the backwards-fish bug, fixed.</description>
+    </item>
+    <item>
       <title>A studio, a domain, and a jam</title>
       <link>https://yorkdevelopsgames.com/devlog/studio-founding.html</link>
       <guid>https://yorkdevelopsgames.com/devlog/studio-founding.html</guid>

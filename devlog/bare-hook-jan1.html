@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bare Hook Dev Log — Jan 1: Day One, and the Fish Swam Backwards — York Develops Games</title>
+  <meta name="description" content="Bare Hook day one: the core loop, 60 species, and the backwards-fish bug, fixed." />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html" aria-label="York Develops Games home">
+        <img src="../assets/favicon.png" width="32" height="32" class="brand-mark" alt="" />
+        <span class="brand-name">YORK DEVELOPS <span>GAMES</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="index.html" aria-current="page">Devlog</a>
+        <a href="../about.html">About</a>
+        <a href="../how-i-use-ai.html">How I Use AI</a>
+        <a href="../press.html">Press</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article class="prose">
+        <p><a href="index.html">← All devlog posts</a></p>
+        <h1>Bare Hook Dev Log — Jan 1: Day One, and the Fish Swam Backwards</h1>
+        <p><time datetime="2027-01-01">January 1, 2027</time> · Drafted with AI, edited by Cody</p>
+        <p>Bare Hook did not start today. It started on Dec 30, when I founded York Develops Games and settled on my entry for the Asmongold Initiative Game Jam: a realistic fishing-economy game about real places, real fish, and earning your way from a cane pole to better water. Dec 31 was planning and tooling — design in full, Godot pipeline smoke-tested before any game code was allowed. The build window opened at 1:00 AM today, and we have not really stopped since.</p>
+        <p>Research came first, because the fish had to be real. Eight research passes locked the three waters — Lake Monroe, the Ohio River at the Falls of the Ohio, and Gulf State Park Pier — and sourced 30 species from state fisheries agencies, plus real gear prices. One finding changed the game: falling pressure triggering a feeding frenzy has no solid backing, so the weather engine runs on light and temperature instead. Pressure is lore. Cloudy skies dim the light one step; thunderstorms mean shelter.</p>
+        <p>Then the building started, and by tonight the skeleton is a game. The core loop shipped first — title, character select with 32 angler combinations, then Lake Monroe: cast, bite, fight, catch, sell, save. A sprite pipeline turned public-domain illustrations into pixel fish on a shared 40-color palette, with a separate shiny roll on every catch — gold at 5%, platinum at 3%, diamond at 1%, presentation only. Camp followed: the Warden's shop, cooking, a creel with real size limits, license cards, a 7-day Fishing Almanac, and wandering visitors. The roster grew to 60 species. A Windows build already exports clean, the jam ZIP at 161.8 MiB of the 512 MiB limit. Tonight the soundtrack closed out too: 28 licensed tracks, 93 minutes and 32 seconds.</p>
+        <p>Now the honest part: the backwards fish. I kept catching fish swimming tail-first, and it took all day to kill. First I misread a walleye and accused an innocent fish. A longnose gar got falsely accused from a still screenshot — a still cannot show which way anything is travelling. But the buffalo were guilty: 12 of the original 32 sprite strips were natively head-right while the flip rule assumed head-left, so we flipped 96 files at the asset level and re-proved it live — 30 fish checked, zero disagreements. Later the same species turned up swimming both ways at once — that was steering: facing followed cruise velocity while other fish pushed the swimmer sideways. Now facing follows actual movement.</p>
+        <p>What is next: a typeface designed for this game, a real hand-finished BARE HOOK logo, and a main menu built as a scene, not a stack of buttons. Then a full screen-and-sprite audit, the soundtrack wired in, and polish passes for the Falls and the Pier. The first outside playtest checkpoint is Jan 7 — that verdict matters more than anything I think tonight.</p>
+        <p>Day one of twenty-eight. The fish face forward now. Mostly, that feels like the whole job.</p>
+        <p>— Cody</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 York Develops Games · A one-person studio</p>
+      <p><a href="../privacy.html">Privacy</a> · <a href="../press.html">Press kit</a> · <a href="feed.xml">Devlog RSS</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
