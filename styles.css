@@ -118,6 +118,40 @@ section.block { padding: 2.5rem 0; }
 .mini-tile p { color: var(--muted); font-size: 0.88rem; }
 a.card-link { color: var(--teal); }
 
+/* ─── Devlog index: post cards (thumbnail + title + excerpt + date) ─── */
+.devlog-index { max-width: none; }
+.post-list { display: grid; gap: 1.5rem; margin-top: 2rem; }
+.post-card {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.post-card h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.3; margin-bottom: 0.5rem; }
+.post-card h3 a { color: var(--text); text-decoration: none; }
+.post-card h3 a:hover { color: var(--teal); }
+.post-card p { color: var(--muted); font-size: 0.95rem; }
+.post-card time { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; }
+.post-thumb { display: block; border-radius: 8px; overflow: hidden; background: #12161c; }
+.post-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: pixelated; }
+.post-thumb--square img { object-fit: contain; padding: 1.25rem; }
+/* Page-scoped backdrop: a soft teal aura up top, the dot field quietly
+   fading into the footer — the space below the cards reads as grounding,
+   not leftover void. Paints behind the content (main is its own layer). */
+.devlog-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 26rem at 50% -8rem, rgba(0, 212, 170, 0.08), transparent 70%),
+    linear-gradient(transparent 55%, rgba(13, 17, 23, 0.9) 100%);
+}
+
 /* ─── Strips ─── */
 .strip { background: var(--card); border-block: 1px solid var(--border); padding: 1.75rem 0; margin: 0; }
 .strip:last-child { border-bottom: 0; }
@@ -164,6 +198,10 @@ table.ai-table { width: 100%; min-width: 640px; border-collapse: collapse; backg
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 640px) {
+  .post-card { grid-template-columns: 1fr; gap: 1rem; }
 }
 
 @media (max-width: 560px) {
